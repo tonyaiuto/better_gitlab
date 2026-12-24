@@ -5,18 +5,20 @@ one's stdout and stderr as a GitLab collapsible section. Passing actions are
 shown first and collapsed; failing ones are shown last and expanded. The exit
 code is 0 only if every action passed.
 
-## Build
+## Install
 
 ```sh
-bazel build //run_actions:run_actions
-cp -f "$(bazel info bazel-bin)/run_actions/run_actions.pyz" /tmp/run_actions.pyz
+bazel run //run_actions:run_actions_install -- --destdir=/tmp
 ```
 
-`run_actions.pyz` is self-contained, so it can be copied anywhere. Run the copy,
-not the file in Bazel's output tree, and do not use `bazel run`: actions often
+This writes `/tmp/run_actions.pyz`, replacing any previous copy. The file is
+self-contained, so it can be copied anywhere. From a repository that depends on
+this one, use `@better_gitlab//run_actions:run_actions_install`; that repository
+must also provide `rules_pkg`.
+
+Run the installed copy, and do not `bazel run` run_actions itself: actions often
 run Bazel themselves, and they could deadlock waiting on the Bazel invocation
-that started run_actions. (`cp -f` is needed because Bazel's outputs are
-read-only.)
+that started run_actions.
 
 ## Actions on the command line
 
