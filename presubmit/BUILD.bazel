@@ -1,5 +1,7 @@
 load("@protobuf//bazel:proto_library.bzl", "proto_library")
 load("@protobuf//bazel:py_proto_library.bzl", "py_proto_library")
+load("@rules_pkg//pkg:install.bzl", "pkg_install")
+load("@rules_pkg//pkg:mappings.bzl", "pkg_attributes", "pkg_files")
 load("@rules_python//python:py_binary.bzl", "py_binary")
 load("@rules_python//python:py_library.bzl", "py_library")
 load("@rules_python//python:py_test.bzl", "py_test")
@@ -181,6 +183,23 @@ py_binary(
 py_zipapp_binary(
     name = "presubmit",
     binary = ":presubmit_bin",
+    visibility = ["//visibility:public"],
+)
+
+pkg_files(
+    name = "presubmit_files",
+    srcs = [":presubmit"],
+    attributes = pkg_attributes(mode = "0755"),
+    visibility = ["//visibility:public"],
+)
+
+# Copies presubmit.pyz out of Bazel's output tree, so that it can be run
+# without holding the Bazel lock:
+#   bazel run //presubmit:presubmit_install -- --destdir=/tmp
+pkg_install(
+    name = "presubmit_install",
+    srcs = [":presubmit_files"],
+    visibility = ["//visibility:public"],
 )
 
 py_test(
