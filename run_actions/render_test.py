@@ -18,6 +18,7 @@ class RenderTest(unittest.TestCase):
             b"##### ls /\n"
             b"\x1b[0Ksection_start:1700000000:ls__[collapsed=true]\r\x1b[0K"
             b"\x1b[36;1mRunning ls /\x1b[0;m\n"
+            b"\x1b[32;1m$ cmd\x1b[0;m\n"
             b"hi\n"
             b"warn\n"
             b"\x1b[0Ksection_end:1700000005:ls__\r\x1b[0K\n",
@@ -42,6 +43,12 @@ class RenderTest(unittest.TestCase):
         out = io.BytesIO()
         render.render([_result(1000, "echo {x}", 0)], True, out)
         self.assertTrue(out.getvalue().startswith(b"##### echo {x}\n"))
+
+    def test_command_with_braces_and_newlines(self):
+        out = io.BytesIO()
+        action = Action(1000, "x", "echo ${HOME} {ESC}\necho b")
+        render.render([ActionResult(action, 0, b"out\n", b"")], True, out)
+        self.assertIn(b"\x1b[32;1m$ echo ${HOME} {ESC}\necho b\x1b[0;m\nout\n", out.getvalue())
 
     def _order(self, show_errors_last):
         results = [

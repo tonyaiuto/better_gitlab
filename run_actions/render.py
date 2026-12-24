@@ -40,6 +40,8 @@ def render_one(result, out: BinaryIO) -> None:
     _write_line(out, [templates.ACTION_DIVIDER], variables)
     # GitLab expects the section header text on the section_start line.
     _write_line(out, [templates.SECTION_START_HEADER, templates.SECTION_BEGIN], variables)
+    # Always shown, so the log does not depend on how the action was declared.
+    _write_line(out, [templates.SECTION_COMMAND], variables)
     # Output bytes are passed through unchanged. We only add a newline when
     # needed so that stderr and SECTION_END each start on their own line.
     out.write(result.stdout)

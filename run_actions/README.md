@@ -1,7 +1,7 @@
 # run_actions
 
 Run several shell commands ("actions"), in parallel by default, then print each
-one's stdout and stderr as a GitLab collapsible section. Passing actions are
+one's command, stdout and stderr as a GitLab collapsible section. Passing actions are
 shown first and collapsed; failing ones are shown last and expanded. The exit
 code is 0 only if every action passed.
 

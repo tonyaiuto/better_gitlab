@@ -178,6 +178,13 @@ class ActionsFileTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("from_file\n", out)
 
+    def test_command_logged_however_declared(self):
+        path = self._write("a.textproto", 'action { name: "from_file" script: "echo 1" }')
+        code, out = _run(["--actions_file=" + path, "named=echo 2", "echo 3"])
+        self.assertEqual(code, 0)
+        for number in ("1", "2", "3"):
+            self.assertIn("\x1b[32;1m$ echo %s\x1b[0;m\n%s\n" % (number, number), out)
+
     def test_ignore_error_does_not_fail(self):
         path = self._write("a.textproto", 'action { name: "flaky" script: "exit 4" ignore_error: true }')
         code, out = _run(["--actions_file=" + path, "ok=echo ok"])
