@@ -93,6 +93,7 @@ def variables(result: ActionResult) -> dict:
     passed = result.passed()
     return {
         "ACTION_NAME": result.action.name,
+        "COMMAND": result.action.command.rstrip("\n"),
         "ACTION_ID": str(result.action.id),
         "SECTION_NAME": section_name(result.action),
         "START_TIME": str(result.start_time),

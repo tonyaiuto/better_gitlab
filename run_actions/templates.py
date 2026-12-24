@@ -14,4 +14,6 @@ ESC = "\x1b"
 ACTION_DIVIDER = "##### {ACTION_NAME}"
 SECTION_START_HEADER = "{ESC}[0Ksection_start:{START_TIME}:{SECTION_NAME}[collapsed={PASSED}]\r{ESC}[0K"
 SECTION_BEGIN = "{ESC}[36;1mRunning {ACTION_NAME}{ESC}[0;m"
+# Matches how GitLab itself echoes the commands of a job's script.
+SECTION_COMMAND = "{ESC}[32;1m$ {COMMAND}{ESC}[0;m"
 SECTION_END = "{ESC}[0Ksection_end:{END_TIME}:{SECTION_NAME}\r{ESC}[0K"

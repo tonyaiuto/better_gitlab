@@ -59,11 +59,14 @@ The section templates follow GitLab's custom collapsible section format
 - ACTION_DIVIDER: default: ##### {ACTION_NAME}
 - SECTION_START_HEADER: default: {ESC}[0Ksection_start:{START_TIME}:{SECTION_NAME}[collapsed={PASSED}]\r{ESC}[0K
 - SECTION_BEGIN: default: {ESC}[36;1mRunning {ACTION_NAME}{ESC}[0;m
+- SECTION_COMMAND: default: {ESC}[32;1m$ {COMMAND}{ESC}[0;m
 - SECTION_END: default: {ESC}[0Ksection_end:{END_TIME}:{SECTION_NAME}\r{ESC}[0K
 
 ## Per action variables
 
 - ACTION_NAME: the action name (the command itself if no name= was given)
+- COMMAND: the command or script as given, before bash expands it, without trailing
+  newlines. May span several lines.
 - ACTION_ID: 1000 + the action's index on the command line
 - SECTION_NAME: ACTION_NAME with every character outside [A-Za-z0-9_.-] replaced
   by "_". Always a legal GitLab section name.
@@ -81,6 +84,7 @@ line, because GitLab takes the section header text from the section_start line.
 
 - ACTION_DIVIDER
 - SECTION_START_HEADER immediately followed by SECTION_BEGIN
+- SECTION_COMMAND, for every action, however it was declared
 - stdout
 - stderr
 - SECTION_END

@@ -66,6 +66,7 @@ class VariablesTest(unittest.TestCase):
             action_lib.variables(r),
             {
                 "ACTION_NAME": "n x",
+                "COMMAND": "c",
                 "ACTION_ID": "1000",
                 "SECTION_NAME": "n_x",
                 "START_TIME": "17",
@@ -76,6 +77,10 @@ class VariablesTest(unittest.TestCase):
                 "FAILED": "false",
             },
         )
+
+    def test_command_trailing_newlines_dropped(self):
+        r = ActionResult(Action(1000, "n", "echo a\necho b\n\n"), 0, b"", b"")
+        self.assertEqual(action_lib.variables(r)["COMMAND"], "echo a\necho b")
 
     def test_failed(self):
         r = ActionResult(Action(1003, "n", "c"), 3, b"", b"")
